@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b1d"><title>ATLAS — Dijital Yol Arkadaşın</title>
+<style>
+:root{color-scheme:dark;--cyan:#42eaff;--violet:#bd79ff;--bg:#050b1d;--muted:#a8b7d4}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 22%,#10284a 0,#07132b 38%,var(--bg) 78%);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f4f8ff;display:flex;justify-content:center}
+.app{width:min(100%,520px);min-height:100svh;padding:env(safe-area-inset-top) 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+header{text-align:center;padding-top:18px}h1{font-size:34px;letter-spacing:.28em;margin:0;color:#b9f8ff;text-shadow:0 0 12px #31dfff,0 0 28px #7b6bff;font-weight:650}header p{margin:4px 0 0;color:#c3d0e9;font-size:13px;letter-spacing:.04em}
+.stage{position:relative;min-height:370px;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #1d4771;border-radius:28px;background:linear-gradient(160deg,#0a1b38cc,#060d20e8);box-shadow:inset 0 0 45px #102d50aa,0 12px 40px #0008}
+.stage:before,.stage:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #39ddff55;border-radius:50%;box-shadow:0 0 35px #27dfff33,inset 0 0 35px #27dfff22;animation:pulse 4s ease-in-out infinite}.stage:after{width:320px;height:320px;border-color:#bd79ff44;animation-delay:-2s}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.45}}
+.avatar{width:min(82vw,340px);z-index:1;filter:drop-shadow(0 0 14px #31dfff88)}svg{width:100%;height:auto;overflow:visible}.glow{filter:drop-shadow(0 0 7px #35eaff) drop-shadow(0 0 18px #8d6cff)}.hair{stroke:#43eaff;stroke-width:5;fill:none;stroke-linecap:round}.face{fill:#0b3157;stroke:#54eaff;stroke-width:4}.feature{stroke:#b7f7ff;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}.eye{fill:#bafaff;filter:drop-shadow(0 0 8px #3deaff)}.mouth{stroke:#c9fbff;stroke-width:5;fill:#123c60;stroke-linecap:round;transform-origin:160px 236px}.talking .mouth{animation:talk .24s ease-in-out infinite alternate}.listening .eye{animation:blink 3s infinite}.idle .mouth{transform:scaleY(.55)}@keyframes talk{to{transform:scaleY(1.65)}}@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+.status{position:absolute;bottom:18px;z-index:2;color:#bfeeff;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 0 10px #31dfff}
+.panel{border:1px solid #20436a;border-radius:22px;background:#08152bd9;padding:14px;box-shadow:0 8px 28px #0005}.bubble{min-height:48px;color:#e8f5ff;line-height:1.45;font-size:14px}.hint{color:var(--muted);font-size:11px;margin-top:6px}
+.controls{display:flex;gap:9px;margin-top:12px}.btn{border:1px solid #2c7599;border-radius:15px;background:linear-gradient(135deg,#103451,#151e48);color:#eaffff;padding:12px 14px;font-weight:600;font-size:13px;min-height:46px;box-shadow:0 0 14px #26dfff22}.btn.primary{flex:1;background:linear-gradient(110deg,#087d9d,#51418f);border-color:#55eaff}.btn:active{transform:scale(.98)}
+form{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1;border:1px solid #315274;border-radius:14px;background:#050d1d;color:white;padding:13px;font-size:15px;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #42eaff22}.send{width:48px;border-radius:14px;border:1px solid #4ddcf3;background:#123b59;color:white;font-size:20px}
+footer{text-align:center;color:#8196b7;font-size:10px;line-height:1.4;padding:0 10px}
+</style></head>
+<body><main class="app">
+<header><h1>ATLAS</h1><p>Senin dijital yol arkadaşın</p></header>
+<section class="stage" id="stage" aria-label="ATLAS karakteri">
+<div class="avatar"><svg viewBox="0 0 320 340" role="img" aria-label="Turkuaz ve mor neon çizgilerden oluşan kadın karakter">
+<defs><linearGradient id="hairg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39edff"/><stop offset=".55" stop-color="#658aff"/><stop offset="1" stop-color="#d27cff"/></linearGradient><radialGradient id="skin"><stop stop-color="#17618b"/><stop offset="1" stop-color="#092746"/></radialGradient></defs>
+<g class="glow"><path class="hair" stroke="url(#hairg)" d="M55 185 Q20 75 110 35 Q190 -5 245 55 Q300 105 267 190 Q292 270 252 312 M65 190 Q42 260 72 312 M82 112 Q105 15 185 25 Q260 35 270 120"/><path class="hair" stroke="url(#hairg)" d="M80 110 Q120 60 150 75 Q180 20 232 78 Q255 100 250 140"/><path class="face" fill="url(#skin)" d="M72 142 Q82 75 160 73 Q238 75 248 145 L237 220 Q225 285 160 294 Q95 285 83 220Z"/><path class="feature" d="M100 170 Q125 150 146 170 M174 170 Q198 150 220 170"/><ellipse class="eye" cx="124" cy="181" rx="8" ry="10"/><ellipse class="eye" cx="196" cy="181" rx="8" ry="10"/><path class="feature" d="M160 184 Q148 207 161 210"/><path class="mouth" d="M130 239 Q160 260 190 239 Q160 274 130 239Z"/><path class="hair" d="M88 133 Q105 95 142 105 M178 105 Q220 88 240 135"/><path d="M82 306 Q160 330 238 306" stroke="url(#hairg)" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg></div>
+<div class="status" id="status">● Hazırım, seni dinliyorum</div></section>
+<section class="panel"><div class="bubble" id="reply">Merhaba! Ben ATLAS. Bugün neyi birlikte çözelim?</div><div class="hint" id="hint">Bu ilk ücretsiz görsel prototip. Gerçek araştırma ve yanıtlar için ChatGPT'yi kullanmaya devam ediyoruz.</div>
+<div class="controls"><button class="btn primary" id="speak">▶ ATLAS konuşsun</button><button class="btn" id="listen">🎙 Dinle</button></div>
+<form id="ask"><input id="question" autocomplete="off" placeholder="ATLAS'a bir şey sor…"><button class="send" aria-label="Gönder">➜</button></form></section>
+<footer>Ücretsiz ATLAS prototipi · Harici avatar servisi veya API kullanmaz.<br>Sesli okuma cihazın Türkçe seslerine bağlıdır. iPhone'da konuşma tanıma desteklenmezse klavye diktesini kullan.<br>Bu sürüm henüz ChatGPT'ye bağlı değildir.</footer>
+</main>
+<script>
+const stage=document.getElementById('stage'),statusEl=document.getElementById('status'),reply=document.getElementById('reply'),hint=document.getElementById('hint'),question=document.getElementById('question');let lastText='Merhaba! Ben ATLAS. Bugün neyi birlikte çözelim?';
+function mode(m,label){stage.classList.remove('idle','talking','listening');stage.classList.add(m);statusEl.textContent='● '+label}
+function say(text){
+ lastText=text; reply.textContent=text;
+ if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+   mode('idle','Ses bu tarayıcıda desteklenmiyor');
+   hint.textContent='Bu tarayıcı sesli okumayı desteklemiyor. Sayfayı güncel Safari ile açmayı dene.';
+   return;
+ }
+ window.speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang='tr-TR'; u.rate=.96; u.pitch=1.12;
+ const chooseVoice=()=>{
+   const voices=window.speechSynthesis.getVoices();
+   const tr=voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('tr'));
+   if(tr) u.voice=tr;
+ };
+ chooseVoice();
+ u.onstart=()=>mode('talking','Konuşuyorum');
+ u.onend=()=>mode('idle','Hazırım, seni dinliyorum');
+ u.onerror=()=>{mode('idle','Ses başlatılamadı');hint.textContent='iPhone sessiz modunu, ses seviyesini ve Safari izinlerini kontrol et.';};
+ window.speechSynthesis.speak(u);
+ // iOS/Safari may populate its voice list asynchronously.
+ window.speechSynthesis.onvoiceschanged=chooseVoice;
+}
+document.getElementById('speak').onclick=()=>say(lastText);
+document.getElementById('ask').onsubmit=e=>{e.preventDefault();const q=question.value.trim();if(!q)return;lastText='Mesajını aldım. Ben şu anda görsel ve ses prototipiyim; henüz yapay zekâ yanıt motoruna bağlı değilim. Sorunu ChatGPT sohbetinde yanıtlayabiliriz.';reply.textContent=lastText;hint.textContent='Bu ücretsiz sürüm metni kaydeder ve yanıtı sesli okuyabilir; henüz kendi başına araştırma yapmaz veya soruları yanıtlamaz.';question.value='';mode('idle','Mesajını aldım')};
+document.getElementById('listen').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){hint.textContent='Bu iPhone tarayıcısı doğrudan konuşma tanımayı desteklemiyor. Metin kutusunu veya klavyenin diktesini kullanabilirsin.';mode('idle','Dikteyi kullanabilirsin');return}const r=new SR();r.lang='tr-TR';r.interimResults=false;r.onstart=()=>mode('listening','Seni dinliyorum');r.onresult=e=>{question.value=e.results[0][0].transcript;mode('idle','Söylediğini yazdım')};r.onerror=()=>mode('idle','Dinleme tamamlanamadı');r.onend=()=>{if(!stage.classList.contains('idle'))mode('idle','Hazırım')};r.start()};
+mode('idle','Hazırım, seni dinliyorum');
+</script></body></html>
